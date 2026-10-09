@@ -2745,6 +2745,14 @@ export class Battle {
 				break;
 			}
 			if (!(effect.id === 'typechange' && poke.terastallized)) {
+				if (/^perish[0-6]$/.test(effect.id)) {
+					for (let count = 0; count <= 6; count++) {
+						const previousCounter = `perish${count}` as ID;
+						if (previousCounter !== effect.id) {
+							poke.removeVolatile(previousCounter);
+						}
+					}
+				}
 				poke.addVolatile(effect.id);
 			}
 			this.scene.updateStatbar(poke);
