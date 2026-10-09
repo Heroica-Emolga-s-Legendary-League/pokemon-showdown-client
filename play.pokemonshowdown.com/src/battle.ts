@@ -2674,7 +2674,20 @@ export class Battle {
 				this.scene.resultAnim(poke, 'Perish in 2', 'bad');
 				break;
 			case 'perish3':
+				if (poke.volatiles['perish4' as ID])
+					poke.removeVolatile('perish4' as ID);
 				if (!kwArgs.silent) this.scene.resultAnim(poke, 'Perish in 3', 'bad');
+				break;
+			case 'perish4':
+				poke.removeVolatile('perish5' as ID);
+				this.scene.resultAnim(poke, 'Perish in 4', 'bad');
+				break;
+			case 'perish5':
+				poke.removeVolatile('perish6' as ID);
+				this.scene.resultAnim(poke, 'Perish in 5', 'bad');
+				break;
+			case 'perish6':
+				this.scene.resultAnim(poke, 'Perish in 6', 'bad');
 				break;
 			case 'encore':
 				this.scene.resultAnim(poke, 'Encored', 'bad');
