@@ -1509,17 +1509,17 @@ function toId() {
 			}, function (data) {
 				if (silent) return;
 				var sData = data.split(':');
-				if (sData[0] === 'success') {
-					app.addPopup(ReplayUploadedPopup, { id: sData[1] || id });
-				} else if (data === 'hash mismatch') {
-					app.addPopupMessage("Someone else is already uploading a replay of this battle. Try again in five seconds.");
-				} else if (data === 'not found') {
-					app.addPopupMessage("This server isn't registered, and doesn't support uploading replays.");
-				} else if (data === 'invalid id') {
-					app.addPopupMessage("This server is using invalid battle IDs, so this replay can't be uploaded.");
-				} else {
-					app.addPopupMessage("Error while uploading replay: " + data);
-				}
+				// if (sData[0] === 'success') {
+				// 	app.addPopup(ReplayUploadedPopup, { id: sData[1] || id });
+				// } else if (data === 'hash mismatch') {
+				// 	app.addPopupMessage("Someone else is already uploading a replay of this battle. Try again in five seconds.");
+				// } else if (data === 'not found') {
+				// 	app.addPopupMessage("This server isn't registered, and doesn't support uploading replays.");
+				// } else if (data === 'invalid id') {
+				// 	app.addPopupMessage("This server is using invalid battle IDs, so this replay can't be uploaded.");
+				// } else {
+				// 	app.addPopupMessage("Error while uploading replay: " + data);
+				// }
 			});
 		},
 		roomsResponse: function (data) {

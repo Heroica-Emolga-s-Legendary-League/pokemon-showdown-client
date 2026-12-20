@@ -1302,7 +1302,7 @@ export class BattleTooltips {
 		}
 		if (this.battle.abilityActive('Boots of Ruin')) {
 			if (ability !== 'bootsofruin') {
-				stats.spe = Math.floor(stats.spe * 0.75);
+				stats.spe = Math.floor(stats.spe * 0.5);
 			}
 		}
 
